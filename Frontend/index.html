@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Design Playground</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <h1>System Design Playground</h1>
+    </header>
+
+    <main class="dashboard">
+
+        <!-- LEFT SIDEBAR -->
+        <aside id="architectures-panel" class="panel">
+
+            <h2>Architectures</h2>
+        
+            <div class="form-card">
+        
+                <input
+                    type="text"
+                    id="architecture-name"
+                    placeholder="Architecture Name"
+                >
+        
+                <select id="architecture-template">
+        
+                    <option value="">
+                        None
+                    </option>
+        
+                    <option value="url_shortener">
+                        URL Shortener
+                    </option>
+        
+                    <option value="chat_app">
+                        Chat Application
+                    </option>
+        
+                    <option value="ecommerce">
+                        E-Commerce
+                    </option>
+        
+                </select>
+        
+                <button id="create-architecture-btn">
+                    Create Architecture
+                </button>
+
+                <p style="text-align: center; font-size: 10px; color: grey">or</p>
+
+                <input
+                    type="file"
+                    id="import-file"
+                    accept=".json"
+                />
+
+                <button id="import-architecture-btn">
+                    Import Architecture
+                </button>
+        
+            </div>
+        
+            <ul id="architecture-list"></ul>
+        
+        </aside>
+    
+        <!-- GRAPH PANEL -->
+        <section id="graph-panel" class="panel">
+    
+            <div class="graph-header">
+    
+                <h2 id="selected-architecture-name">
+                    No Architecture Selected
+                </h2>
+
+                <button id="export-architecture-btn">
+                    Export Architecture
+                </button>
+    
+            </div>
+    
+            <div id="graph-view">
+                Select an architecture to view graph.
+            </div>
+    
+        </section>
+    
+        <section id="components-panel" class="panel">
+
+            <div class="management-grid">
+        
+                <!-- COMPONENTS COLUMN -->
+        
+                <div class="management-section">
+        
+                    <h2>Components</h2>
+        
+                    <div class="form-card">
+        
+                        <input
+                            type="text"
+                            id="component-name"
+                            placeholder="Component Name"
+                        >
+        
+                        <select id="component-type">
+                            <option value="api_server">API Server</option>
+                            <option value="database">Database</option>
+                            <option value="cache">Cache</option>
+                            <option value="load_balancer">Load Balancer</option>
+                            <option value="message_queue">Message Queue</option>
+                            <option value="cdn">CDN</option>
+                            <option value="storage">Storage</option>
+                        </select>
+        
+                        <button id="add-component-btn">
+                            Add Component
+                        </button>
+        
+                    </div>
+        
+                    <ul id="component-list"></ul>
+        
+                </div>
+        
+                <!-- CONNECTIONS COLUMN -->
+        
+                <div class="management-section">
+        
+                    <h2>Connections</h2>
+        
+                    <div class="form-card">
+        
+                        <select id="source-component"></select>
+        
+                        <select id="target-component"></select>
+        
+                        <button id="add-connection-btn">
+                            Add Connection
+                        </button>
+        
+                    </div>
+        
+                    <ul id="connection-list"></ul>
+        
+                </div>
+        
+            </div>
+        
+        </section>
+    
+        <!-- ANALYSIS PANEL -->
+        <section id="analysis-panel" class="panel">
+
+            <h3>Selected Component</h3>
+    
+            <div id="component-details">
+    
+                <p>Select a node from the graph.</p>
+    
+            </div>
+
+            <hr>
+    
+            <h2>Analysis</h2>
+    
+            <button id="run-analysis-btn">
+                Run Analysis
+            </button>
+    
+            <ul id="analysis-list">
+                <li>Run analysis to see findings.</li>
+            </ul>
+    
+        </section>
+    
+        <!-- DETAILS PANEL -->
+        <section id="details-panel" class="panel">
+
+            <h2>Details</h2>
+        
+            <h3>Architecture Metrics</h3>
+        
+            <div id="summary-list" class="summary-grid"></div>
+        
+            <hr>
+        
+        </section>
+    
+    </main>
+
+
+    <script src="https://unpkg.com/cytoscape/dist/cytoscape.min.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>

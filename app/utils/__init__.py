@@ -1,0 +1,1 @@
+from app.utils.validators import require_architecture
