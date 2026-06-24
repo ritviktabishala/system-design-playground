@@ -5,3 +5,4 @@ from app.services.analysis_service import analyze_graph
 from app.services.component_service import create_component, delete_component, get_components_by_architecture, update_component
 from app.services.connection_service import create_connection, delete_connection, get_connections_by_architecture
 from app.services.summary_service import generate_summary
+from app.services.ai_analysis_service import generate_ai_analysis

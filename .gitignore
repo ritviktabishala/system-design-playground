@@ -1,12 +1,45 @@
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
 
+# Virtual Environments
 .venv/
 venv/
+env/
 
+# Environment Variables
+.env
+.env.*
+
+# Database
 playground.db
+*.db
 
+# RAG / Vector Database
+app/rag/data/
+app/rag/chroma.sqlite3
+
+# IDEs
 .vscode/
 .idea/
 
-.env
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Build Artifacts
+build/
+dist/
+*.egg-info/
+
+# Logs
+*.log
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# RAG Vector Store
+rag/data/

@@ -605,25 +605,37 @@ async function showComponentDetails(nodeData) {
             "component-details"
         );
 
-        panel.innerHTML = `
-        <h3 style="font-size: 20px; font-weight: bold; margin-bottom: 12px;">${nodeData.label}</h3>
-        
-        <div style="margin-bottom: 4px; color: #64748b; font-size: 14px;">Type</div>
-        <div style="font-weight: 500; margin-bottom: 12px;">${nodeData.type}</div>
-        
-        <div style="margin-bottom: 4px; color: #64748b; font-size: 14px;">ID</div>
-        <div style="font-weight: 500; margin-bottom: 20px;">${nodeData.id}</div>
-    
-        <div style="display: flex; gap: 8px;">
-            <button id="edit-selected-component" type="button">
-                Edit Component
-            </button>
-    
-            <button id="delete-selected-component" type="button">
-                Delete Component
-            </button>
+    // Formatted horizontally to fit perfectly in the footer bar below the graph
+    panel.innerHTML = `
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%;">
+            <div style="display: flex; align-items: center; gap: 24px;">
+                <div>
+                    <span style="color: #64748b; font-size: 13px; font-weight: 500;">Component:</span>
+                    <strong style="font-size: 15px; color: var(--text-primary); margin-left: 6px;">${nodeData.label}</strong>
+                </div>
+                <div>
+                    <span style="color: #64748b; font-size: 13px; font-weight: 500;">Type:</span>
+                    <span style="font-weight: 600; font-size: 11px; background: var(--primary-light); color: var(--primary); padding: 3px 8px; border-radius: 4px; text-transform: uppercase; margin-left: 6px;">
+                        ${nodeData.type}
+                    </span>
+                </div>
+                <div>
+                    <span style="color: #64748b; font-size: 13px; font-weight: 500;">ID:</span>
+                    <span style="font-weight: 600; font-size: 13px; color: var(--text-secondary); margin-left: 6px;">${nodeData.id}</span>
+                </div>
+            </div>
+            
+            <div style="display: flex; gap: 8px; flex-shrink: 0;">
+                <button id="edit-selected-component" type="button" style="padding: 6px 14px; font-size: 12px; height: 32px; width: auto; font-weight: 600;">
+                    Edit
+                </button>
+                <button id="delete-selected-component" type="button" style="padding: 6px 14px; font-size: 12px; height: 32px; width: auto; font-weight: 600; background: var(--danger-light); color: var(--danger);">
+                    Delete
+                </button>
+            </div>
         </div>
     `;
+
     document
     .getElementById(
         "delete-selected-component"
@@ -681,7 +693,6 @@ async function showComponentDetails(nodeData) {
             selectedArchitectureId
         );
     };
-
 }
 
 //export feature
@@ -804,3 +815,95 @@ document
         );
     }
 );
+
+
+
+document.getElementById("tab-heuristics").addEventListener("click", () => switchAnalysisTab("heuristics"));
+document.getElementById("tab-ai-analysis").addEventListener("click", () => switchAnalysisTab("ai-analysis"));
+
+function switchAnalysisTab(tabName) {
+    document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+    document.querySelectorAll(".tab-content").forEach(content => content.classList.remove("active"));
+    
+    document.getElementById(`tab-${tabName}`).classList.add("active");
+    document.getElementById(`content-${tabName}`).classList.add("active");
+}
+
+const runAIAnalysisBtn = document.getElementById("run-ai-analysis-btn");
+
+runAIAnalysisBtn.addEventListener("click", async () => {
+    if (selectedArchitectureId === null) {
+        alert("Please select an architecture first.");
+        return;
+    }
+
+    const container = document.getElementById("ai-analysis-container");
+    
+    container.innerHTML = `
+        <div class="skeleton-loader">
+            <div class="skeleton-item skeleton-gauge-box"></div>
+            <div class="skeleton-item skeleton-text-line"></div>
+            <div class="skeleton-item skeleton-text-line"></div>
+            <div class="skeleton-item skeleton-text-line short"></div>
+            <div class="skeleton-item skeleton-text-line"></div>
+        </div>
+    `;
+    
+    runAIAnalysisBtn.disabled = true;
+    runAIAnalysisBtn.textContent = "Analyzing Pipeline...";
+
+    try {
+        const data = await getAIAnalysis(selectedArchitectureId);
+        
+        container.innerHTML = `
+            <div class="ai-response-wrapper">
+                
+                <div class="score-meters-row" style="display: flex; gap: 12px; margin-bottom: 16px;">
+                    <div class="score-card" style="flex: 1; background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                        <div style="font-size: 12px; color: #64748b; font-weight: 500;">Reliability</div>
+                        <div style="font-size: 8px; font-weight: bold; margin: 4px 0;" class="${getScoreColorClass(data.reliability.score)}">${data.reliability.score}/100</div>
+                        <p style="font-size: 11px; color: #475569; margin: 0; line-height: 1.4;">${data.reliability.reason}</p>
+                    </div>
+                    
+                    <div class="score-card" style="flex: 1; background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                        <div style="font-size: 12px; color: #64748b; font-weight: 500;">Scalability</div>
+                        <div style="font-size: 8px; font-weight: bold; margin: 4px 0;" class="${getScoreColorClass(data.scalability.score)}">${data.scalability.score}/100</div>
+                        <p style="font-size: 11px; color: #475569; margin: 0; line-height: 1.4;">${data.scalability.reason}</p>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 16px;">
+                    <h4 style="font-size: 14px; font-weight: 700; margin-bottom: 4px; color: #0f172a;">Overview Summary</h4>
+                    <p style="font-size: 13px; color: #334155; line-height: 1.5; margin: 0;">${data.summary}</p>
+                </div>
+
+                <div style="margin-bottom: 12px;">
+                    <h4 style="font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">Risks & Warnings</h4>
+                    <ul style="padding-left: 16px; margin: 0; font-size: 13px; color: #334155;">
+                        ${data.risks.map(r => `<li style="margin-bottom: 4px;">${r}</li>`).join("")}
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 style="font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">Recommendations</h4>
+                    <ul style="padding-left: 16px; margin: 0; font-size: 13px; color: #334155;">
+                        ${data.recommendations.map(rec => `<li style="margin-bottom: 4px;">${rec}</li>`).join("")}
+                    </ul>
+                </div>
+
+            </div>
+        `;
+    } catch (error) {
+        console.error(error);
+        container.innerHTML = `<p class="placeholder-text" style="color: #ef4444;">Failed to run AI critique loop. Ensure database connection is active.</p>`;
+    } finally {
+        runAIAnalysisBtn.disabled = false;
+        runAIAnalysisBtn.textContent = "Generate AI Review";
+    }
+});
+
+function getScoreColorClass(score) {
+    if (score >= 75) return "color-high";
+    if (score >= 40) return "color-medium";
+    return "color-low";
+}

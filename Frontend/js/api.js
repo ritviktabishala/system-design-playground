@@ -155,3 +155,13 @@ async function updateComponent(
 
     return await response.json();
 }
+
+async function getAIAnalysis(architectureId) {
+    const response = await fetch(
+        `${BASE_URL}/architectures/${architectureId}/ai-analysis`
+    );
+    if (!response.ok) {
+        throw new Error("Failed to fetch AI analysis diagnostics.");
+    }
+    return await response.json();
+}

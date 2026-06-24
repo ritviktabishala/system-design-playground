@@ -35,7 +35,7 @@
                 <select id="architecture-template">
         
                     <option value="">
-                        None
+                        Choose Template
                     </option>
         
                     <option value="url_shortener">
@@ -91,6 +91,13 @@
     
             <div id="graph-view">
                 Select an architecture to view graph.
+            </div>
+
+            <div class="inspector-section">
+                <h3>Selected Component</h3>
+                <div id="component-details">
+                    <p class="placeholder-text">Select a node from the graph view to inspect configurations.</p>
+                </div>
             </div>
     
         </section>
@@ -161,27 +168,34 @@
     
         <!-- ANALYSIS PANEL -->
         <section id="analysis-panel" class="panel">
-
-            <h3>Selected Component</h3>
-    
-            <div id="component-details">
-    
-                <p>Select a node from the graph.</p>
-    
+        
+            <div class="insights-container">
+                <div class="insights-tabs">
+                    <button id="tab-heuristics" class="tab-btn active">Heuristics</button>
+                    <button id="tab-ai-analysis" class="tab-btn">AI Copilot</button>
+                </div>
+        
+                <div id="content-heuristics" class="tab-content active">
+                    <div class="action-bar">
+                        <h2>Local Structural Analysis</h2>
+                        <button id="run-analysis-btn">Run Engine</button>
+                    </div>
+                    <ul id="analysis-list">
+                        <li class="placeholder-text">Execute the local engine to analyze structural topology rules.</li>
+                    </ul>
+                </div>
+        
+                <div id="content-ai-analysis" class="tab-content">
+                    <div class="action-bar">
+                        <h2>RAG Architecture Critique</h2>
+                        <button id="run-ai-analysis-btn" class="btn-primary-ai">Generate AI Review</button>
+                    </div>
+                    <div id="ai-analysis-container">
+                        <p class="placeholder-text">Click generate to run the context-augmented critique loop.</p>
+                    </div>
+                </div>
             </div>
-
-            <hr>
-    
-            <h2>Analysis</h2>
-    
-            <button id="run-analysis-btn">
-                Run Analysis
-            </button>
-    
-            <ul id="analysis-list">
-                <li>Run analysis to see findings.</li>
-            </ul>
-    
+        
         </section>
     
         <!-- DETAILS PANEL -->
